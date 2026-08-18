@@ -1,13 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}تاریخچه تراکنش‌ها{% endblock %}
+
+{% block title %}{% trans "تاریخچه تراکنش‌ها" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white rounded-lg shadow-lg p-6">
     <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">
         <i class="fas fa-history ml-2"></i>
-        تاریخچه تراکنش‌ها
+         {% trans "تاریخچه تراکنش‌ها" %}
     </h2>
     
     {% if transactions %}
@@ -15,12 +17,12 @@
             <table class="w-full text-sm">
                 <thead>
                     <tr class="bg-gray-100 border-b">
-                        <th class="text-right p-3">کد پیگیری</th>
-                        <th class="text-right p-3">مبلغ</th>
-                        <th class="text-right p-3">کارمزد</th>
-                        <th class="text-right p-3">وضعیت</th>
-                        <th class="text-right p-3">تاریخ</th>
-                        <th class="text-right p-3">جزئیات</th>
+                        <th class="text-right p-3">{% trans "کد پیگیری" %}</th>
+                        <th class="text-right p-3">{% trans "مبلغ" %}</th>
+                        <th class="text-right p-3">{% trans "کارمزد" %}</th>
+                        <th class="text-right p-3">{% trans "وضعیت" %}</th>
+                        <th class="text-right p-3">{% trans "تاریخ" %}</th>
+                        <th class="text-right p-3">{% trans "جزئیات" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -32,15 +34,18 @@
                             <td class="p-3">
                                 {% if transaction.status == 'success' %}
                                     <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">
-                                        <i class="fas fa-check-circle ml-1"></i> موفق
+                                        <i class="fas fa-check-circle ml-1"></i>
+                                        {% trans "موفق" %}
                                     </span>
                                 {% elif transaction.status == 'pending' %}
                                     <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold">
-                                        <i class="fas fa-clock ml-1"></i> در انتظار
+                                        <i class="fas fa-clock ml-1"></i>
+                                        {% trans "در انتظار" %}         
                                     </span>
                                 {% elif transaction.status == 'failed' %}
                                     <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">
-                                        <i class="fas fa-times-circle ml-1"></i> ناموفق
+                                        <i class="fas fa-times-circle ml-1"></i>
+                                        {% trans "ناموفق" %}
                                     </span>
                                 {% else %}
                                     <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-bold">
@@ -64,18 +69,18 @@
         </div>
         
         <div class="mt-6 p-4 bg-gray-50 rounded-lg text-center">
-            <p class="text-gray-600 text-sm">تعداد کل تراکنش‌ها: <span class="font-bold">{{ transactions|length }}</span></p>
+            <p class="text-gray-600 text-sm">{% trans "تعداد کل تراکنش‌ها" %}: <span class="font-bold">{{ transactions|length }}</span></p>
         </div>
     {% else %}
         <div class="text-center py-12">
             <div class="text-gray-400 text-6xl mb-4">
                 <i class="fas fa-inbox"></i>
             </div>
-            <h3 class="text-xl font-bold text-gray-600 mb-2">هیچ تراکنشی وجود ندارد</h3>
-            <p class="text-gray-500 mb-6">شما هنوز هیچ انتقال وجهی انجام نداده‌اید.</p>
+            <h3 class="text-xl font-bold text-gray-600 mb-2">{% trans "هیچ تراکنشی وجود ندارد" %}</h3>
+            <p class="text-gray-500 mb-6">{% trans "شما هنوز هیچ انتقال وجهی انجام نداده‌اید." %}</p>
             <a href="{% url 'transactions:new' %}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
                 <i class="fas fa-exchange-alt ml-2"></i>
-                اولین انتقال را انجام دهید
+                {% trans "اولین انتقال را انجام دهید" %}
             </a>
         </div>
     {% endif %}

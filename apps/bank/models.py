@@ -1,10 +1,11 @@
 from django.conf import settings
 from django.core.validators import RegexValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 card_number_validator = RegexValidator(
     regex=r'^\d{16}$',
-    message='شماره کارت باید دقیقاً ۱۶ رقم باشد.'
+    message=_('شماره کارت باید دقیقاً ۱۶ رقم باشد.')
 )
 
 
@@ -35,15 +36,14 @@ class BankAccount(models.Model):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"{self.card_number} - {self.balance:,} ریال"
-
+        return _('%(card_number)s - %(balance)s ریال') % {'card_number': self.card_number,'balance': f'{self.balance:,}',}
 
 class BankTransaction(models.Model):
     """تراکنش‌های بانکی فیک."""
     STATUS_CHOICES = [
-        ('pending', 'در انتظار'),
-        ('success', 'موفق'),
-        ('failed', 'ناموفق'),
+        ('pending', _('در انتظار')),
+        ('success', _('موفق')),
+        ('failed', _('ناموفق')),
     ]
 
     tracking_code = models.CharField(max_length=50, unique=True)
@@ -60,4 +60,4 @@ class BankTransaction(models.Model):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"{self.tracking_code} - {self.amount:,} ریال"
+        return _('%(tracking_code)s - %(amount)s ریال') % {'tracking_code': self.tracking_code,'amount': f'{self.amount:,}',}

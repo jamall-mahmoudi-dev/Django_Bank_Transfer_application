@@ -1,9 +1,11 @@
+{% load i18n %}
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}سیستم کارت به کارت{% endblock %}</title>
+    <title>{% block title %}{% trans "سیستم کارت به کارت" %}{% endblock %}</title>
     
     <!-- استفاده از Tailwind CSS از CDN جایگزین -->
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
@@ -164,9 +166,87 @@
     <div class="container-custom">
         <!-- Header -->
         <header class="bg-blue-600 text-white rounded-lg p-4 mb-4">
-            <h1 class="text-xl font-bold text-center">سیستم کارت به کارت</h1>
+            <h1 class="text-xl font-bold text-center">{% trans "سیستم کارت به کارت" %}</h1>
             {% if user.is_authenticated %}
-            <p class="text-sm text-center mt-2">خوش آمدید {{ user.username }}</p>
+            <p class="text-sm text-center mt-2">{% trans "خوش آمدید" %} {{ user.username }}</p>
+            <div class="relative inline-block text-right">
+
+        <div class="relative inline-block text-right text-black">
+
+    <div class="relative inline-block text-right text-black">
+
+    <div class="relative inline-block text-right text-black">
+
+    <!-- دکمه زبان -->
+    <button
+        type="button"
+        onclick="toggleLanguageMenu()"
+        class="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition text-black">
+        <i class="fas fa-globe text-black"></i>
+
+        {% get_current_language as CURRENT_LANGUAGE %}
+
+        {% if CURRENT_LANGUAGE == "fa" %}
+            <span class="text-black">فارسی</span>
+        {% elif CURRENT_LANGUAGE == "en" %}
+            <span class="text-black">English</span>
+        {% endif %}
+
+        <i class="fas fa-chevron-down text-xs text-black"></i>
+    </button>
+
+
+    <!-- منوی زبان‌ها -->
+    <div
+        id="language-menu"
+        class="hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border z-50 text-black"
+    >
+
+        <!-- فارسی -->
+        <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.get_full_path }}"
+            >
+
+            <button
+                type="submit"
+                name="language"
+                value="fa"
+                class="w-full text-center px-4 py-2 hover:bg-gray-100 text-black"
+            >
+                <span class="text-black">فارسی</span>
+            </button>
+        </form>
+
+
+        <!-- English -->
+        <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.get_full_path }}"
+            >
+
+            <button
+                type="submit"
+                name="language"
+                value="en"
+                class="w-full text-center px-4 py-2 hover:bg-gray-100 text-black"
+            >
+                <span class="text-black">English</span>
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
             {% endif %}
         </header>
         
@@ -191,25 +271,26 @@
         <div class="flex justify-around max-w-4xl mx-auto">
             <a href="{% url 'dashboard:home' %}" class="nav-link active">
                 <i class="fas fa-home text-xl"></i>
-                <span class="text-xs block">خانه</span>
+                <span class="text-xs block">{% trans "خانه" %}</span>
             </a>
             <a href="{% url 'transactions:new' %}" class="nav-link">
                 <i class="fas fa-exchange-alt text-xl"></i>
-                <span class="text-xs block">انتقال</span>
+                <span class="text-xs block">{% trans "انتقال" %}</span>
             </a>
             <a href="{% url 'transactions:history' %}" class="nav-link">
                 <i class="fas fa-history text-xl"></i>
-                <span class="text-xs block">تاریخچه</span>
+                <span class="text-xs block">{% trans "تاریخچه" %}</span>
             </a>
             <a href="{% url 'accounts:profile' %}" class="nav-link">
                 <i class="fas fa-user text-xl"></i>
-                <span class="text-xs block">پروفایل</span>
+                <span class="text-xs block">{% trans "پروفایل" %}</span>
             </a>
+
             <form method="post" action="{% url 'accounts:logout' %}" class="nav-link" style="padding:0;">
                 {% csrf_token %}
                 <button type="submit" style="width:100%; background:none; border:0; padding:8px 0; cursor:pointer; font:inherit; color:inherit;">
                     <i class="fas fa-sign-out-alt text-xl"></i>
-                    <span class="text-xs block">خروج</span>
+                    <span class="text-xs block">{% trans "خروج" %}</span>
                 </button>
             </form>
         </div>
@@ -217,3 +298,9 @@
     {% endif %}
 </body>
 </html>
+<script>
+    function toggleLanguageMenu() {
+    const menu = document.getElementById("language-menu");
+    menu.classList.toggle("hidden");
+}
+</script>

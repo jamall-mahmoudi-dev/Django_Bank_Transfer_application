@@ -1,0 +1,633 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-18 16:34+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\apps\accounts\admin.py:16 .\apps\accounts\admin.py:19
+msgid "اطلاعات بانکی"
+msgstr "Bank Information"
+
+#: .\apps\accounts\forms.py:11 .\apps\accounts\forms.py:165
+msgid "شماره تلفن باید با 09 شروع شود و 11 رقم باشد"
+msgstr "The phone number must start with 09 and contain 11 digits."
+
+#: .\apps\accounts\forms.py:20
+msgid "مثلاً 09123456789"
+msgstr "Example: 09123456789"
+
+#: .\apps\accounts\forms.py:23 .\apps\accounts\forms.py:176
+msgid "شماره تلفن"
+msgstr "Phone Number"
+
+#: .\apps\accounts\forms.py:32 .\apps\accounts\forms.py:185
+msgid "شماره ۱۶ رقمی کارت"
+msgstr "16-digit Card Number"
+
+#: .\apps\accounts\forms.py:36 .\apps\accounts\forms.py:189
+#: .\templates\accounts\profile.html:36 .\templates\bank\test_api.html:19
+#: .\templates\bank\test_api.html:31
+msgid "شماره کارت"
+msgstr "Card Number"
+
+#: .\apps\accounts\forms.py:37
+msgid "اختیاری - می‌توانید بعداً در پروفایل ثبت کنید"
+msgstr "Optional - You can add it later in your profile."
+
+#: .\apps\accounts\forms.py:51
+msgid "موجودی اولیه (ریال)"
+msgstr "Initial Balance (IRR)"
+
+#: .\apps\accounts\forms.py:52
+msgid "اختیاری، فقط برای تست - در صورت وارد کردن شماره کارت واریز می‌شود"
+msgstr "Optional, for testing only - the amount will be deposited if a card number is provided."
+
+#: .\apps\accounts\forms.py:58 .\apps\accounts\forms.py:60
+#: .\templates\accounts\profile.html:18
+msgid "نام کاربری"
+msgstr "Username"
+
+#: .\apps\accounts\forms.py:71 .\apps\accounts\forms.py:219
+msgid "ایمیل"
+msgstr "Email"
+
+#: .\apps\accounts\forms.py:77 .\apps\accounts\forms.py:79
+msgid "رمز عبور"
+msgstr "Password"
+
+#: .\apps\accounts\forms.py:80
+msgid "رمز عبور باید حداقل ۸ کاراکتر باشد"
+msgstr "The password must be at least 8 characters long."
+
+#: .\apps\accounts\forms.py:86 .\apps\accounts\forms.py:88
+msgid "تکرار رمز عبور"
+msgstr "Confirm Password"
+
+#: .\apps\accounts\forms.py:102
+msgid "برای واریز موجودی اولیه ابتدا باید شماره کارت را وارد کنید"
+msgstr "You must enter a card number before depositing the initial balance."
+
+#: .\apps\accounts\forms.py:113 .\apps\accounts\forms.py:231
+msgid "شماره تلفن باید با 09 شروع شود"
+msgstr "The phone number must start with 09."
+
+#: .\apps\accounts\forms.py:117 .\apps\accounts\forms.py:234
+msgid "شماره تلفن باید 11 رقم باشد"
+msgstr "The phone number must contain 11 digits."
+
+#: .\apps\accounts\forms.py:121 .\apps\accounts\forms.py:238
+msgid "این شماره تلفن قبلاً ثبت شده است"
+msgstr "This phone number is already registered."
+
+#: .\apps\accounts\forms.py:128
+msgid "این نام کاربری قبلاً ثبت شده است"
+msgstr "This username is already registered."
+
+#: .\apps\accounts\forms.py:136 .\apps\accounts\forms.py:247
+#: .\apps\transactions\forms.py:31
+msgid "شماره کارت باید فقط شامل اعداد باشد"
+msgstr "The card number must contain only digits."
+
+#: .\apps\accounts\forms.py:138 .\apps\accounts\forms.py:249
+msgid "شماره کارت باید ۱۶ رقم باشد"
+msgstr "The card number must contain 16 digits."
+
+#: .\apps\accounts\forms.py:142 .\apps\bank\api.py:152
+msgid "این شماره کارت قبلاً ثبت شده است"
+msgstr "This card number is already registered."
+
+#: .\apps\accounts\forms.py:190
+msgid "شماره کارت ۱۶ رقمی خود را وارد کنید"
+msgstr "Enter your 16-digit card number."
+
+#: .\apps\accounts\forms.py:197 .\apps\accounts\forms.py:199
+msgid "نام"
+msgstr "First Name"
+
+#: .\apps\accounts\forms.py:206 .\apps\accounts\forms.py:208
+msgid "نام خانوادگی"
+msgstr "Last Name"
+
+#: .\apps\accounts\forms.py:252
+msgid "این شماره کارت قبلاً برای کاربر دیگری ثبت شده است"
+msgstr "This card number is already registered to another user."
+
+#: .\apps\accounts\models.py:13
+msgid "موجودی (ریال)"
+msgstr "Balance (IRR)"
+
+#: .\apps\accounts\views.py:20
+msgid "ثبت نام با موفقیت انجام شد!"
+msgstr "Registration successful!"
+
+#: .\apps\accounts\views.py:34
+#, python-format
+msgid "خوش آمدید %(username)s!"
+msgstr "Welcome, %(username)s!"
+
+#: .\apps\accounts\views.py:40
+msgid "نام کاربری یا رمز عبور اشتباه است."
+msgstr "Invalid username or password."
+
+#: .\apps\accounts\views.py:53
+msgid "با موفقیت خارج شدید."
+msgstr "You have been logged out successfully."
+
+#: .\apps\accounts\views.py:63
+msgid "پروفایل با موفقیت به‌روزرسانی شد!"
+msgstr "Profile updated successfully!"
+
+#: .\apps\accounts\views.py:78
+msgid "رمز عبور با موفقیت تغییر کرد!"
+msgstr "Password changed successfully!"
+
+#: .\apps\accounts\views.py:81
+msgid "خطا در تغییر رمز عبور. لطفاً دوباره تلاش کنید."
+msgstr "Error changing password. Please try again."
+
+#: .\apps\bank\api.py:31
+msgid "شماره کارت نامعتبر است"
+msgstr "Invalid card number."
+
+#: .\apps\bank\api.py:39
+msgid "مبلغ نامعتبر است"
+msgstr "Invalid amount."
+
+#: .\apps\bank\api.py:44
+msgid "کارت مبدأ و مقصد نمی‌توانند یکسان باشند"
+msgstr "The source and destination cards cannot be the same."
+
+#: .\apps\bank\api.py:50
+#, python-format
+msgid "حداقل مبلغ %(amount)s ریال است"
+msgstr "The minimum amount is %(amount)s IRR."
+
+#: .\apps\bank\api.py:56
+#, python-format
+msgid "حداکثر مبلغ %(amount)s ریال است"
+msgstr "The maximum amount is %(amount)s IRR."
+
+#: .\apps\bank\api.py:73
+msgid "شماره کارت مبدأ نامعتبر است"
+msgstr "Invalid source card number."
+
+#: .\apps\bank\api.py:77
+msgid "شماره کارت مقصد نامعتبر است"
+msgstr "Invalid destination card number."
+
+#: .\apps\bank\api.py:84
+#, python-format
+msgid "موجودی کافی نیست. موجودی: %(balance)s ریال"
+msgstr "Insufficient balance. Balance: %(balance)s IRR."
+
+#: .\apps\bank\api.py:121
+#, python-format
+msgid "خطا در انجام تراکنش: %(error)s"
+msgstr "Error processing the transaction: %(error)s"
+
+#: .\apps\bank\api.py:144
+msgid "تراکنش یافت نشد"
+msgstr "Transaction not found."
+
+#: .\apps\bank\api.py:163
+#, python-format
+msgid "حساب با شماره %(card_number)s ایجاد شد"
+msgstr "Account with card number %(card_number)s was created."
+
+#: .\apps\bank\api.py:172
+#, python-format
+msgid "خطا در ایجاد حساب: %(error)s"
+msgstr "Error creating account: %(error)s"
+
+#: .\apps\bank\api.py:181
+msgid "فعال"
+msgstr "Active"
+
+#: .\apps\bank\api.py:181
+msgid "غیرفعال"
+msgstr "Inactive"
+
+#: .\apps\bank\api.py:184
+#, python-format
+msgid "حساب %(status)s شد"
+msgstr "Account status changed to %(status)s."
+
+#: .\apps\bank\api.py:189
+msgid "شماره کارت یافت نشد"
+msgstr "Card number not found."
+
+#: .\apps\bank\models.py:8
+msgid "شماره کارت باید دقیقاً ۱۶ رقم باشد."
+msgstr "شماره کارت باید دقیقاً ۱۶ رقم باشد."
+
+#: .\apps\bank\models.py:39
+#, python-format
+msgid "%(card_number)s - %(balance)s ریال"
+msgstr "%(card_number)s - %(balance)s IRR"
+
+#: .\apps\bank\models.py:44 .\apps\transactions\models.py:8
+#: .\templates\dashboard\dashboard.html:76
+#: .\templates\transactions\detail.html:21
+#: .\templates\transactions\history.html:43
+msgid "در انتظار"
+msgstr "Pending"
+
+#: .\apps\bank\models.py:45 .\apps\transactions\models.py:9
+#: .\templates\dashboard\dashboard.html:72
+#: .\templates\transactions\detail.html:17
+#: .\templates\transactions\history.html:38
+msgid "موفق"
+msgstr "Successful"
+
+#: .\apps\bank\models.py:46 .\apps\transactions\models.py:10
+#: .\templates\dashboard\dashboard.html:80
+#: .\templates\transactions\detail.html:25
+#: .\templates\transactions\history.html:48
+msgid "ناموفق"
+msgstr "Failed"
+
+#: .\apps\bank\models.py:63 .\apps\transactions\models.py:31
+#, python-format
+msgid "%(tracking_code)s - %(amount)s ریال"
+msgstr "%(tracking_code)s - %(amount)s IRR"
+
+#: .\apps\bank\views.py:25
+msgid "بدنه درخواست باید JSON معتبر باشد"
+msgstr "The request body must be valid JSON."
+
+#: .\apps\bank\views.py:43 .\apps\bank\views.py:93
+msgid "شماره کارت الزامی است"
+msgstr "Card number is required."
+
+#: .\apps\bank\views.py:76
+msgid "انتقال با موفقیت انجام شد"
+msgstr "Transfer completed successfully."
+
+#: .\apps\bank\views.py:98
+msgid "موجودی اولیه نامعتبر است"
+msgstr "Invalid initial balance."
+
+#: .\apps\transactions\forms.py:11 .\apps\transactions\forms.py:15
+msgid "شماره کارت مقصد"
+msgstr "Destination Card Number"
+
+#: .\apps\transactions\forms.py:13
+msgid "شماره کارت باید 16 رقم باشد"
+msgstr "The card number must contain 16 digits."
+
+#: .\apps\transactions\forms.py:23
+msgid "مبلغ به ریال"
+msgstr "Amount in IRR"
+
+#: .\apps\transactions\forms.py:25 .\apps\transactions\models.py:18
+msgid "مبلغ (ریال)"
+msgstr "Amount (IRR)"
+
+#: .\apps\transactions\models.py:11
+msgid "برگشت خورده"
+msgstr "Reversed"
+
+#: .\apps\transactions\models.py:15 .\templates\transactions\history.html:20
+#: .\templates\transactions\success.html:18
+msgid "کد پیگیری"
+msgstr "Tracking Code"
+
+#: .\apps\transactions\models.py:16 .\templates\bank\test_api.html:42
+#: .\templates\transactions\detail.html:40
+#: .\templates\transactions\success.html:22
+#: .\templates\transactions\transfer.html:27
+msgid "کارت مبدأ"
+msgstr "Source Card"
+
+#: .\apps\transactions\models.py:17 .\templates\bank\test_api.html:43
+#: .\templates\transactions\detail.html:44
+#: .\templates\transactions\success.html:26
+msgid "کارت مقصد"
+msgstr "Destination Card"
+
+#: .\apps\transactions\models.py:19
+msgid "کارمزد (ریال)"
+msgstr "Fee (IRR)"
+
+#: .\apps\transactions\models.py:20 .\templates\transactions\history.html:23
+msgid "وضعیت"
+msgstr "Status"
+
+#: .\apps\transactions\models.py:21 .\templates\transactions\detail.html:59
+msgid "مرجع بانک"
+msgstr "Bank Reference"
+
+#: .\apps\transactions\models.py:22
+msgid "تاریخ ایجاد"
+msgstr "Created At"
+
+#: .\apps\transactions\models.py:23
+msgid "تاریخ بروزرسانی"
+msgstr "Updated At"
+
+#: .\apps\transactions\models.py:26
+msgid "تراکنش"
+msgstr "Transaction"
+
+#: .\apps\transactions\models.py:27
+msgid "تراکنش‌ها"
+msgstr "Transactions"
+
+#: .\apps\transactions\views.py:25
+msgid "لطفاً ابتدا شماره کارت خود را در پروفایل ثبت کنید"
+msgstr "Please register your card number in your profile first."
+
+#: .\apps\transactions\views.py:36
+msgid "شماره کارت مقصد نمی‌تواند با کارت مبدأ یکی باشد"
+msgstr "The destination card number cannot be the same as the source card."
+
+#: .\apps\transactions\views.py:64
+#, python-format
+msgid "انتقال با موفقیت انجام شد. کد پیگیری: %(tracking_code)s"
+msgstr "Transfer completed successfully. Tracking code: %(tracking_code)s"
+
+#: .\apps\transactions\views.py:67
+msgid "لطفاً اطلاعات را به درستی وارد کنید"
+msgstr "Please enter the information correctly."
+
+#: .\templates\accounts\change_password.html:5
+#: .\templates\accounts\change_password.html:11
+#: .\templates\accounts\change_password.html:50
+#: .\templates\accounts\profile.html:91
+msgid "تغییر رمز عبور"
+msgstr "Change Password"
+
+#: .\templates\accounts\change_password.html:55
+#: .\templates\accounts\profile.html:80
+msgid "بازگشت"
+msgstr "Back"
+
+#: .\templates\accounts\login.html:5 .\templates\accounts\login.html:41
+msgid "ورود"
+msgstr "Login"
+
+#: .\templates\accounts\login.html:12
+msgid "ورود به حساب"
+msgstr "Login to Your Account"
+
+#: .\templates\accounts\login.html:48
+msgid "حساب کاربری ندارید؟"
+msgstr "Don't have an account?"
+
+#: .\templates\accounts\login.html:51
+msgid "ثبت نام کنید"
+msgstr "Sign Up"
+
+#: .\templates\accounts\profile.html:11
+msgid "پروفایل کاربری"
+msgstr "User Profile"
+
+#: .\templates\accounts\profile.html:28
+msgid "موجودی حساب"
+msgstr "Account Balance"
+
+#: .\templates\accounts\profile.html:29 .\templates\dashboard\dashboard.html:27
+#: .\templates\dashboard\dashboard.html:50
+#: .\templates\dashboard\dashboard.html:62
+#: .\templates\dashboard\dashboard.html:111
+#: .\templates\transactions\detail.html:50
+#: .\templates\transactions\success.html:31
+#: .\templates\transactions\transfer.html:36
+#: .\templates\transactions\transfer.html:81
+#: .\templates\transactions\transfer.html:85
+msgid "ریال"
+msgstr "IRR"
+
+#: .\templates\accounts\profile.html:75
+msgid "ذخیره تغییرات"
+msgstr "Save Changes"
+
+#: .\templates\accounts\profile.html:89
+msgid "می‌خواهید رمز عبور خود را تغییر دهید؟"
+msgstr "Would you like to change your password?"
+
+#: .\templates\accounts\register.html:6 .\templates\accounts\register.html:12
+#: .\templates\accounts\register.html:45
+msgid "ثبت نام"
+msgstr "Sign Up"
+
+#: .\templates\accounts\register.html:52
+msgid "قبلاً ثبت نام کرده‌اید؟"
+msgstr "Already registered?"
+
+#: .\templates\accounts\register.html:54
+msgid "وارد شوید"
+msgstr "Log In"
+
+#: .\templates\bank\test_api.html:5 .\templates\bank\test_api.html:11
+msgid "تست API بانک"
+msgstr "Bank API Test"
+
+#: .\templates\bank\test_api.html:17
+msgid "ایجاد حساب بانکی"
+msgstr "Create Bank Account"
+
+#: .\templates\bank\test_api.html:20
+msgid "موجودی اولیه"
+msgstr "Initial Balance"
+
+#: .\templates\bank\test_api.html:23
+msgid "ایجاد حساب"
+msgstr "Create Account"
+
+#: .\templates\bank\test_api.html:30 .\templates\bank\test_api.html:33
+msgid "بررسی موجودی"
+msgstr "Check Balance"
+
+#: .\templates\bank\test_api.html:40 .\templates\bank\test_api.html:46
+#: .\templates\transactions\transfer.html:12
+msgid "انتقال وجه"
+msgstr "Transfer Money"
+
+#: .\templates\bank\test_api.html:44 .\templates\transactions\detail.html:48
+#: .\templates\transactions\history.html:21
+#: .\templates\transactions\success.html:30
+#: .\templates\transactions\transfer.html:85
+msgid "مبلغ"
+msgstr "Amount"
+
+#: .\templates\bank\test_api.html:54
+msgid "خطا رخ داد"
+msgstr "An error occurred."
+
+#: .\templates\base.html:8 .\templates\base.html:169
+msgid "سیستم کارت به کارت"
+msgstr "Card-to-Card Transfer System"
+
+#: .\templates\base.html:171
+msgid "خوش آمدید"
+msgstr "Welcome"
+
+#: .\templates\base.html:196
+msgid "خانه"
+msgstr "Home"
+
+#: .\templates\base.html:200
+msgid "انتقال"
+msgstr "Transfer"
+
+#: .\templates\base.html:204 .\templates\dashboard\dashboard.html:144
+#: .\templates\transactions\success.html:46
+msgid "تاریخچه"
+msgstr "History"
+
+#: .\templates\base.html:208
+msgid "پروفایل"
+msgstr "Profile"
+
+#: .\templates\base.html:214
+msgid "خروج"
+msgstr "Logout"
+
+#: .\templates\dashboard\dashboard.html:4
+msgid "داشبورد"
+msgstr "Dashboard"
+
+#: .\templates\dashboard\dashboard.html:12
+#, python-format
+msgid "خوش آمدید %(user.username)s! "
+msgstr "Welcome, %(user.username)s!"
+
+#: .\templates\dashboard\dashboard.html:15
+msgid " به سیستم کارت به کارت خوش آمدید. از طریق منوی پایین می‌توانید اقدامات خود را "
+"انجام دهید."
+msgstr "Welcome to the Card-to-Card Transfer System. You can use the menu below to access all available features."
+
+#: .\templates\dashboard\dashboard.html:25
+#: .\templates\transactions\transfer.html:35
+msgid "موجودی"
+msgstr "Balance"
+
+#: .\templates\dashboard\dashboard.html:37
+msgid "کل تراکنش‌ها"
+msgstr "Total Transactions"
+
+#: .\templates\dashboard\dashboard.html:48
+msgid "مجموع مبلغ"
+msgstr "Total Amount"
+
+#: .\templates\dashboard\dashboard.html:60
+msgid "مجموع کارمزد"
+msgstr "Total Fee"
+
+#: .\templates\dashboard\dashboard.html:89
+msgid "آخرین تراکنش‌ها"
+msgstr "Recent Transactions"
+
+#: .\templates\dashboard\dashboard.html:119
+msgid "مشاهده همه تراکنش‌ها"
+msgstr "View All Transactions"
+
+#: .\templates\dashboard\dashboard.html:126
+msgid "هیچ تراکنشی انجام نشده است"
+msgstr "No transactions have been made."
+
+#: .\templates\dashboard\dashboard.html:128
+#: .\templates\transactions\history.html:83
+msgid "اولین انتقال را انجام دهید"
+msgstr "Make Your First Transfer"
+
+#: .\templates\dashboard\dashboard.html:139
+msgid " انتقال وجه"
+msgstr "Transfer Money"
+
+#: .\templates\transactions\detail.html:6
+#: .\templates\transactions\detail.html:11
+msgid "جزئیات تراکنش"
+msgstr "Transaction Details"
+
+#: .\templates\transactions\detail.html:36
+msgid "کد پیگیری:"
+msgstr "Tracking Code:"
+
+#: .\templates\transactions\detail.html:54
+#: .\templates\transactions\history.html:22
+#: .\templates\transactions\success.html:34
+#: .\templates\transactions\transfer.html:80
+msgid "کارمزد"
+msgstr "Fee"
+
+#: .\templates\transactions\detail.html:64
+#: .\templates\transactions\history.html:24
+msgid "تاریخ"
+msgstr "Date"
+
+#: .\templates\transactions\detail.html:71
+msgid "بازگشت به تاریخچه"
+msgstr "Back to History"
+
+#: .\templates\transactions\history.html:6
+#: .\templates\transactions\history.html:12
+msgid "تاریخچه تراکنش‌ها"
+msgstr "Transaction History"
+
+#: .\templates\transactions\history.html:25
+msgid "جزئیات"
+msgstr "Details"
+
+#: .\templates\transactions\history.html:72
+msgid "تعداد کل تراکنش‌ها"
+msgstr "Total Transactions"
+
+#: .\templates\transactions\history.html:79
+msgid "هیچ تراکنشی وجود ندارد"
+msgstr "No Transactions Found"
+
+#: .\templates\transactions\history.html:80
+msgid "شما هنوز هیچ انتقال وجهی انجام نداده‌اید."
+msgstr "You haven't made any money transfers yet."
+
+#: .\templates\transactions\success.html:6
+msgid "انتقال موفق"
+msgstr "Transfer Successful"
+
+#: .\templates\transactions\success.html:14
+msgid "انتقال با موفقیت انجام شد!"
+msgstr "Transfer Completed Successfully!"
+
+#: .\templates\transactions\success.html:42
+msgid "انتقال جدید"
+msgstr "New Transfer"
+
+#: .\templates\transactions\transfer.html:6
+msgid "انتقال پول"
+msgstr "Money Transfer"
+
+#: .\templates\transactions\transfer.html:31
+msgid "ثبت نشده"
+msgstr "Not Set"
+
+#: .\templates\transactions\transfer.html:57
+msgid "شماره کارت ۱۶ رقمی مقصد را وارد کنید"
+msgstr "Enter the 16-digit destination card number."
+
+#: .\templates\transactions\transfer.html:74
+msgid "حداقل ۱۰,۰۰۰ و حداکثر ۵۰,۰۰۰,۰۰۰ ریال"
+msgstr "Minimum: 10,000 IRR, Maximum: 50,000,000 IRR"
+
+#: .\templates\transactions\transfer.html:84
+msgid "مبلغ قابل پرداخت"
+msgstr "Total Payable"
+
+#: .\templates\transactions\transfer.html:90
+msgid "انجام انتقال"
+msgstr "Transfer"

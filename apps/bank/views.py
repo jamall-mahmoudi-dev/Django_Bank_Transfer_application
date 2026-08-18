@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext_lazy as _
 
 from .api import BankAPI
 
@@ -21,7 +22,7 @@ def _parse_json_body(request):
     try:
         return json.loads(request.body), None
     except json.JSONDecodeError:
-        return None, JsonResponse({'error': 'بدنه درخواست باید JSON معتبر باشد'}, status=400)
+        return None, JsonResponse({'error': _('بدنه درخواست باید JSON معتبر باشد')}, status=400)
 
 
 # نکته: csrf_exempt فقط برای درگاه فیک/تست قابل قبول است. این endpoint ها هنوز
@@ -39,7 +40,7 @@ def api_check_balance(request):
 
     card_number = data.get('card_number')
     if not card_number:
-        return JsonResponse({'error': 'شماره کارت الزامی است'}, status=400)
+        return JsonResponse({'error': _('شماره کارت الزامی است')}, status=400)
 
     result = bank_api.check_balance(card_number)
     if not result['success']:
@@ -72,7 +73,7 @@ def api_transfer(request):
     result['dest_balance'] = int(result['dest_balance'])
     result['fee'] = int(result['fee'])
     result['total_amount'] = int(result['total_amount'])
-    result['message'] = 'انتقال با موفقیت انجام شد'
+    result['message'] = _('انتقال با موفقیت انجام شد')
     return JsonResponse(result)
 
 
@@ -89,12 +90,12 @@ def api_create_account(request):
     initial_balance = data.get('initial_balance', 0)
 
     if not card_number:
-        return JsonResponse({'error': 'شماره کارت الزامی است'}, status=400)
+        return JsonResponse({'error': _('شماره کارت الزامی است')}, status=400)
 
     try:
         initial_balance = int(initial_balance)
     except (TypeError, ValueError):
-        return JsonResponse({'error': 'موجودی اولیه نامعتبر است'}, status=400)
+        return JsonResponse({'error': _('موجودی اولیه نامعتبر است')}, status=400)
 
     result = bank_api.create_account(card_number, initial_balance)
     if not result['success']:

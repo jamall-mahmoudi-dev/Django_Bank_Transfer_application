@@ -1,13 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}انتقال پول{% endblock %}
+
+{% block title %}{% trans "انتقال پول" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white rounded-lg shadow-lg p-6">
     <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">
         <i class="fas fa-exchange-alt ml-2"></i>
-        انتقال وجه
+        {% trans "انتقال وجه" %}
     </h2>
     
     <!-- نمایش پیام‌های خطا -->
@@ -22,12 +24,16 @@
     <!-- نمایش اطلاعات کارت مبدأ و موجودی -->
     <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
         <div class="flex justify-between items-center">
-            <span class="text-sm text-gray-600">کارت مبدأ:</span>
-            <span class="font-mono font-bold">{{ user.card_number|default:"ثبت نشده" }}</span>
+            <span class="text-sm text-gray-600">{% trans "کارت مبدأ" %}:</span>
+            {% if user.card_number %}
+                <span class="font-mono font-bold">{{ user.card_number }}</span>
+            {% else %}
+                <span class="font-mono font-bold">{% trans "ثبت نشده" %}</span>
+            {% endif %}
         </div>
         <div class="flex justify-between items-center mt-2">
-            <span class="text-sm text-gray-600">موجودی:</span>
-            <span class="font-bold text-green-600">{{ user.bank_balance|default:"0"|floatformat:"0" }} ریال</span>
+            <span class="text-sm text-gray-600">{% trans "موجودی" %}:</span>
+            <span class="font-bold text-green-600">{{ user.bank_balance|default:"0"|floatformat:"0" }} {% trans "ریال" %}</span>
         </div>
     </div>
     
@@ -48,7 +54,7 @@
                     {% endfor %}
                 </div>
             {% endif %}
-            <p class="text-gray-500 text-xs mt-1">شماره کارت ۱۶ رقمی مقصد را وارد کنید</p>
+            <p class="text-gray-500 text-xs mt-1">{% trans "شماره کارت ۱۶ رقمی مقصد را وارد کنید" %}</p>
         </div>
         
         <!-- فیلد مبلغ -->
@@ -65,24 +71,23 @@
                     {% endfor %}
                 </div>
             {% endif %}
-            <p class="text-gray-500 text-xs mt-1">حداقل ۱۰,۰۰۰ و حداکثر ۵۰,۰۰۰,۰۰۰ ریال</p>
+            <p class="text-gray-500 text-xs mt-1">{% trans "حداقل ۱۰,۰۰۰ و حداکثر ۵۰,۰۰۰,۰۰۰ ریال" %}</p>
         </div>
         
         <!-- اطلاعات کارمزد -->
         <div class="mb-6 p-3 bg-blue-50 rounded-lg border border-blue-200">
             <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-700">کارمزد:</span>
-                <span class="text-sm font-bold text-gray-700">۵,۰۰۰ ریال</span>
+                <span class="text-sm text-gray-700">{% trans "کارمزد" %}:</span>
+                <span class="text-sm font-bold text-gray-700">۵,۰۰۰ {% trans "ریال" %}</span>
             </div>
             <div class="flex justify-between items-center mt-1">
-                <span class="text-sm text-gray-700">مبلغ قابل پرداخت:</span>
-                <span class="text-sm font-bold text-blue-600">مبلغ + ۵,۰۰۰ ریال</span>
+                <span class="text-sm text-gray-700">{% trans "مبلغ قابل پرداخت" %}:</span>
+                <span class="text-sm font-bold text-blue-600">{% trans "مبلغ" %} + ۵,۰۰۰ {% trans "ریال" %}</span>
             </div>
         </div>
         
         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
-            <i class="fas fa-exchange-alt ml-2"></i>
-            انجام انتقال
+            <i class="fas fa-exchange-alt ml-2"></i>{% trans "انجام انتقال" %}
         </button>
     </form>
 </div>
