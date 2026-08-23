@@ -1,5 +1,6 @@
 from django import forms
 from .models import Transaction
+from django.utils.translation import gettext_lazy as _
 
 class TransferForm(forms.Form):
     destination_card = forms.CharField(
@@ -7,11 +8,11 @@ class TransferForm(forms.Form):
         min_length=16,
         widget=forms.TextInput(attrs={
             'class': 'w-full p-3 border rounded-lg',
-            'placeholder': 'شماره کارت مقصد',
+            'placeholder': _('شماره کارت مقصد'),
             'pattern': '[0-9]{16}',
-            'title': 'شماره کارت باید 16 رقم باشد'
+            'title': _('شماره کارت باید 16 رقم باشد')
         }),
-        label='شماره کارت مقصد'
+        label=_('شماره کارت مقصد')
     )
     
     amount = forms.IntegerField(
@@ -19,13 +20,13 @@ class TransferForm(forms.Form):
         max_value=50000000,
         widget=forms.NumberInput(attrs={
             'class': 'w-full p-3 border rounded-lg',
-            'placeholder': 'مبلغ به ریال'
+            'placeholder': _('مبلغ به ریال')
         }),
-        label='مبلغ (ریال)'
+        label=_('مبلغ (ریال)')
     )
     
     def clean_destination_card(self):
         card = self.cleaned_data['destination_card']
         if not card.isdigit():
-            raise forms.ValidationError('شماره کارت باید فقط شامل اعداد باشد')
+            raise forms.ValidationError(_('شماره کارت باید فقط شامل اعداد باشد'))
         return card

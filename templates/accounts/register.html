@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 {% csrf_token %}
+{% load i18n %}
 
-{% block title %}ثبت نام{% endblock %}
+{% block title %}{% trans "ثبت نام" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white rounded-lg shadow-lg p-6 mb-20">
     <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">
         <i class="fas fa-user-plus ml-2"></i>
-        ثبت نام
+        {% trans "ثبت نام" %}
     </h2>
     
     <form method="post" novalidate>
@@ -41,18 +42,17 @@
         
         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
             <i class="fas fa-user-plus ml-2"></i>
-            ثبت نام
+            {% trans "ثبت نام" %}
         </button>
     </form>
     
     <hr class="my-6">
     
     <div class="text-center">
-        <p class="text-gray-600">قبلاً ثبت نام کرده‌اید؟</p>
+        <p class="text-gray-600">{% trans "قبلاً ثبت نام کرده‌اید؟" %}</p>
         <a href="{% url 'accounts:login' %}" class="inline-block mt-2 text-blue-600 hover:text-blue-800 font-medium">
-            <i class="fas fa-sign-in-alt ml-1"></i>
-            وارد شوید
-        </a>
+            <i class="fas fa-sign-in-alt ml-1"></i>{% trans "وارد شوید" %}       
+         </a>
     </div>
 </div>
 

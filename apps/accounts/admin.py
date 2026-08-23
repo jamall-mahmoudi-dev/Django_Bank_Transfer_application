@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .models import User
+from django.utils.translation import gettext_lazy as _
 
 
 @admin.register(User)
@@ -12,8 +13,13 @@ class UserAdmin(BaseUserAdmin):
     search_fields = ('username', 'phone_number', 'national_code', 'card_number', 'email')
 
     fieldsets = BaseUserAdmin.fieldsets + (
-        ('اطلاعات بانکی', {'fields': ('phone_number', 'national_code', 'card_number', 'balance')}),
+        (_('اطلاعات بانکی'), {'fields': ('phone_number', 'national_code', 'card_number', 'balance')}),
     )
     add_fieldsets = BaseUserAdmin.add_fieldsets + (
-        ('اطلاعات بانکی', {'fields': ('phone_number', 'national_code', 'card_number')}),
+        (_('اطلاعات بانکی'), {'fields': ('phone_number', 'national_code', 'card_number')}),
+    )
+    readonly_fields = (
+        'card_number',
+        'balance',
+        'national_code',
     )

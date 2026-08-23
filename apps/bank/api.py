@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation
 from django.db import transaction
 
 from .models import BankAccount, BankTransaction
+from django.utils.translation import gettext_lazy as _
 
 
 class BankAPI:
@@ -27,7 +28,7 @@ class BankAPI:
         except BankAccount.DoesNotExist:
             return {
                 'success': False,
-                'error': 'شماره کارت نامعتبر است',
+                'error': _('شماره کارت نامعتبر است'),
             }
 
     def transfer(self, source_card, destination_card, amount, tracking_code=None):
@@ -35,24 +36,24 @@ class BankAPI:
         try:
             amount = Decimal(str(amount))
         except (InvalidOperation, TypeError, ValueError):
-            return {'success': False, 'error': 'مبلغ نامعتبر است'}
+            return {'success': False, 'error': _('مبلغ نامعتبر است')}
 
         if source_card == destination_card:
             return {
                 'success': False,
-                'error': 'کارت مبدأ و مقصد نمی‌توانند یکسان باشند',
+                'error': _('کارت مبدأ و مقصد نمی‌توانند یکسان باشند'),
             }
 
         if amount < self.MIN_AMOUNT:
             return {
                 'success': False,
-                'error': f'حداقل مبلغ {self.MIN_AMOUNT:,} ریال است',
+                'error': _('حداقل مبلغ %(amount)s ریال است') % {'amount': f'{self.MIN_AMOUNT:,}'},
             }
 
         if amount > self.MAX_AMOUNT:
             return {
                 'success': False,
-                'error': f'حداکثر مبلغ {self.MAX_AMOUNT:,} ریال است',
+                'error': _('حداکثر مبلغ %(amount)s ریال است') % {'amount': f'{self.MAX_AMOUNT:,}'},
             }
 
         try:
@@ -69,18 +70,18 @@ class BankAPI:
 
                 source_account = locked_accounts.get(source_card)
                 if source_account is None:
-                    return {'success': False, 'error': 'شماره کارت مبدأ نامعتبر است'}
+                    return {'success': False, 'error': _('شماره کارت مبدأ نامعتبر است')}
 
                 dest_account = locked_accounts.get(destination_card)
                 if dest_account is None:
-                    return {'success': False, 'error': 'شماره کارت مقصد نامعتبر است'}
+                    return {'success': False, 'error': _('شماره کارت مقصد نامعتبر است')}
 
                 total_amount = amount + self.FEE
 
                 if source_account.balance < total_amount:
                     return {
                         'success': False,
-                        'error': f'موجودی کافی نیست. موجودی: {source_account.balance:,} ریال',
+                       'error': _('موجودی کافی نیست. موجودی: %(balance)s ریال') % {'balance': f'{source_account.balance:,}'},
                     }
 
                 if not tracking_code:
@@ -117,7 +118,7 @@ class BankAPI:
         except Exception as e:
             return {
                 'success': False,
-                'error': f'خطا در انجام تراکنش: {str(e)}',
+                'error': _('خطا در انجام تراکنش: %(error)s') % {'error': str(e)},
             }
 
     def get_transaction(self, tracking_code):
@@ -140,7 +141,7 @@ class BankAPI:
         except BankTransaction.DoesNotExist:
             return {
                 'success': False,
-                'error': 'تراکنش یافت نشد',
+                'error': _('تراکنش یافت نشد'),
             }
 
     def create_account(self, card_number, initial_balance=0, user=None):
@@ -148,7 +149,7 @@ class BankAPI:
         if BankAccount.objects.filter(card_number=card_number).exists():
             return {
                 'success': False,
-                'error': 'این شماره کارت قبلاً ثبت شده است',
+                'error': _('این شماره کارت قبلاً ثبت شده است'),
             }
         try:
             account = BankAccount.objects.create(
@@ -159,7 +160,7 @@ class BankAPI:
             )
             return {
                 'success': True,
-                'message': f'حساب با شماره {card_number} ایجاد شد',
+                'message': _('حساب با شماره %(card_number)s ایجاد شد') % {'card_number': card_number},
                 'data': {
                     'card_number': account.card_number,
                     'balance': account.balance,
@@ -168,7 +169,7 @@ class BankAPI:
         except Exception as e:
             return {
                 'success': False,
-                'error': f'خطا در ایجاد حساب: {str(e)}',
+                'error': _('خطا در ایجاد حساب: %(error)s') % {'error': str(e)},
             }
 
     def activate_account(self, card_number):
@@ -177,13 +178,13 @@ class BankAPI:
             account = BankAccount.objects.get(card_number=card_number)
             account.is_active = not account.is_active
             account.save()
-            status = 'فعال' if account.is_active else 'غیرفعال'
+            status = _('فعال') if account.is_active else _('غیرفعال')
             return {
                 'success': True,
-                'message': f'حساب {status} شد',
+                'message': _('حساب %(status)s شد') % {'status': status},
             }
         except BankAccount.DoesNotExist:
             return {
                 'success': False,
-                'error': 'شماره کارت یافت نشد',
+                'error': _('شماره کارت یافت نشد'),
             }

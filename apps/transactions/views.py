@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import TransferForm
 from .models import Transaction
+from django.utils.translation import gettext_lazy as _
 
 # این import را متناسب با مسیر واقعی اپ bank در پروژه‌تان تنظیم کنید
 # (طبق apps/bank/apps.py فعلی، مسیر باید apps.bank باشد)
@@ -21,7 +22,7 @@ bank_api = BankAPI()
 def transfer_money(request):
     # بررسی وجود کارت مبدأ برای کاربر
     if not request.user.card_number:
-        messages.error(request, 'لطفاً ابتدا شماره کارت خود را در پروفایل ثبت کنید')
+        messages.error(request, _('لطفاً ابتدا شماره کارت خود را در پروفایل ثبت کنید'))
         return redirect('accounts:profile')
 
     if request.method == 'POST':
@@ -32,7 +33,7 @@ def transfer_money(request):
             source_card = request.user.card_number
 
             if destination_card == source_card:
-                messages.error(request, 'شماره کارت مقصد نمی‌تواند با کارت مبدأ یکی باشد')
+                messages.error(request, _('شماره کارت مقصد نمی‌تواند با کارت مبدأ یکی باشد'))
                 return render(request, 'transactions/transfer.html', {'form': form})
 
             tracking_code = str(uuid.uuid4()).replace('-', '')[:20]
@@ -60,10 +61,10 @@ def transfer_money(request):
                 messages.error(request, result['error'])
                 return render(request, 'transactions/transfer.html', {'form': form})
 
-            messages.success(request, f'انتقال با موفقیت انجام شد. کد پیگیری: {tracking_code}')
+            messages.success(request, _('انتقال با موفقیت انجام شد. کد پیگیری: %(tracking_code)s')% {'tracking_code': tracking_code})
             return redirect('transactions:success', tracking_code=tracking_code)
         else:
-            messages.error(request, 'لطفاً اطلاعات را به درستی وارد کنید')
+            messages.error(request, _('لطفاً اطلاعات را به درستی وارد کنید'))
     else:
         form = TransferForm()
 
