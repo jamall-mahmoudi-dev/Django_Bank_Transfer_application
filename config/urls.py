@@ -25,7 +25,3 @@ if settings.DEBUG:
     
     
     
-    https://github.com/negin2314/Django_Bank_Transfer_application.git
-    git checkout -b feature/add-i18n
-    git branch
-    git restore db.sqlite3
