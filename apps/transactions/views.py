@@ -2,17 +2,13 @@ import uuid
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction as db_transaction
 from django.shortcuts import get_object_or_404, redirect, render
+
+from apps.bank.api import BankAPI
 
 from .forms import TransferForm
 from .models import Transaction
-
-# این import را متناسب با مسیر واقعی اپ bank در پروژه‌تان تنظیم کنید
-# (طبق apps/bank/apps.py فعلی، مسیر باید apps.bank باشد)
-try:
-    from apps.bank.api import BankAPI
-except ImportError:
-    from bank.api import BankAPI
 
 bank_api = BankAPI()
 
@@ -37,24 +33,26 @@ def transfer_money(request):
 
             tracking_code = str(uuid.uuid4()).replace('-', '')[:20]
 
-            # انتقال واقعی از طریق درگاه بانک فیک (apps/bank). این تابع خودش
-            # atomic است، موجودی هر دو کارت را در BankAccount چک/به‌روزرسانی
-            # می‌کند و جلوی برداشت بدون واریز به مقصد را می‌گیرد.
-            result = bank_api.transfer(
-                source_card, destination_card, amount, tracking_code=tracking_code
-            )
+            # رکورد محلی و انتقال بانکی باید با هم کامیت شوند؛ وگرنه ممکن است
+            # پول جابه‌جا شود ولی تاریخچه‌ای برای کاربر ثبت نشود.
+            with db_transaction.atomic():
+                local_transaction = Transaction.objects.create(
+                    user=request.user,
+                    tracking_code=tracking_code,
+                    source_card=source_card,
+                    destination_card=destination_card,
+                    amount=amount,
+                    status='pending',
+                )
 
-            # ثبت رکورد محلی تراکنش برای تاریخچه/نمایش به کاربر - چه موفق چه ناموفق
-            Transaction.objects.create(
-                user=request.user,
-                tracking_code=tracking_code,
-                source_card=source_card,
-                destination_card=destination_card,
-                amount=amount,
-                fee=result.get('fee', 5000),
-                status='success' if result['success'] else 'failed',
-                bank_reference=result.get('reference_id', ''),
-            )
+                result = bank_api.transfer(
+                    source_card, destination_card, amount, tracking_code=tracking_code
+                )
+
+                local_transaction.status = 'success' if result['success'] else 'failed'
+                local_transaction.fee = result.get('fee', local_transaction.fee)
+                local_transaction.bank_reference = result.get('reference_id', '')
+                local_transaction.save(update_fields=['status', 'fee', 'bank_reference', 'updated_at'])
 
             if not result['success']:
                 messages.error(request, result['error'])

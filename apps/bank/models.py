@@ -1,11 +1,7 @@
 from django.conf import settings
-from django.core.validators import RegexValidator
 from django.db import models
 
-card_number_validator = RegexValidator(
-    regex=r'^\d{16}$',
-    message='شماره کارت باید دقیقاً ۱۶ رقم باشد.'
-)
+from apps.common import card_number_validator, default_transfer_fee
 
 
 class BankAccount(models.Model):
@@ -50,7 +46,7 @@ class BankTransaction(models.Model):
     source_card = models.CharField(max_length=16, validators=[card_number_validator])
     destination_card = models.CharField(max_length=16, validators=[card_number_validator])
     amount = models.DecimalField(max_digits=15, decimal_places=0)
-    fee = models.DecimalField(max_digits=15, decimal_places=0, default=5000)
+    fee = models.DecimalField(max_digits=15, decimal_places=0, default=default_transfer_fee)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
     reference_id = models.CharField(max_length=100, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -58,6 +54,9 @@ class BankTransaction(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['source_card', '-created_at']),
+        ]
 
     def __str__(self):
         return f"{self.tracking_code} - {self.amount:,} ریال"

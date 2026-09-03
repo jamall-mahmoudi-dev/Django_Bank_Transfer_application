@@ -1,9 +1,9 @@
 import json
 
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import render
-from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .api import BankAPI
@@ -24,22 +24,13 @@ def _parse_json_body(request):
         return None, JsonResponse({'error': 'بدنه درخواست باید JSON معتبر باشد'}, status=400)
 
 
-# نکته: csrf_exempt فقط برای درگاه فیک/تست قابل قبول است. این endpoint ها هنوز
-# login_required هستند تا حداقل فقط کاربران واردشده بتوانند صدا بزنند.
-# در محیط واقعی، به‌جای csrf_exempt از CSRF token در فرانت‌اند استفاده کنید.
-
-@csrf_exempt
 @login_required
 @require_POST
 def api_check_balance(request):
-    """API بررسی موجودی"""
-    data, error_response = _parse_json_body(request)
-    if error_response:
-        return error_response
-
-    card_number = data.get('card_number')
+    """API بررسی موجودی کارت خود کاربر"""
+    card_number = request.user.card_number
     if not card_number:
-        return JsonResponse({'error': 'شماره کارت الزامی است'}, status=400)
+        return JsonResponse({'error': 'شماره کارتی برای حساب شما ثبت نشده است'}, status=400)
 
     result = bank_api.check_balance(card_number)
     if not result['success']:
@@ -48,20 +39,22 @@ def api_check_balance(request):
     return JsonResponse(result)
 
 
-@csrf_exempt
 @login_required
 @require_POST
 def api_transfer(request):
-    """API انتقال وجه"""
+    """API انتقال وجه از کارت کاربر واردشده به کارت مقصد"""
     data, error_response = _parse_json_body(request)
     if error_response:
         return error_response
 
-    source_card = data.get('source_card')
+    source_card = request.user.card_number
+    if not source_card:
+        return JsonResponse({'error': 'ابتدا شماره کارت خود را در پروفایل ثبت کنید'}, status=400)
+
     destination_card = data.get('destination_card')
     amount = data.get('amount')
 
-    if not source_card or not destination_card or amount is None:
+    if not destination_card or amount is None:
         return JsonResponse({'error': 'اطلاعات ناقص است'}, status=400)
 
     result = bank_api.transfer(source_card, destination_card, amount)
@@ -76,11 +69,10 @@ def api_transfer(request):
     return JsonResponse(result)
 
 
-@csrf_exempt
-@login_required
+@staff_member_required
 @require_POST
 def api_create_account(request):
-    """API ایجاد حساب بانکی"""
+    """API ایجاد حساب بانکی در درگاه فیک - فقط برای کارکنان"""
     data, error_response = _parse_json_body(request)
     if error_response:
         return error_response

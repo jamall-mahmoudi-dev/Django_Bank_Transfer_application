@@ -1,6 +1,10 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth.forms import UserCreationForm
 from django.core.validators import RegexValidator
+
+from apps.bank.models import BankAccount
+
 from .models import User
 
 class UserRegistrationForm(UserCreationForm):
@@ -40,7 +44,7 @@ class UserRegistrationForm(UserCreationForm):
     initial_balance = forms.IntegerField(
         required=False,
         min_value=0,
-        max_value=50000000,
+        max_value=settings.TRANSFER_MAX_AMOUNT,
         initial=0,
         widget=forms.NumberInput(attrs={
             'class': 'w-full p-2 border rounded focus:outline-none focus:border-blue-500',
@@ -150,10 +154,6 @@ class UserRegistrationForm(UserCreationForm):
             user.save()
             initial_balance = self.cleaned_data.get('initial_balance') or 0
             if initial_balance and user.card_number:
-                try:
-                    from apps.bank.models import BankAccount
-                except ImportError:
-                    from bank.models import BankAccount
                 BankAccount.objects.filter(user=user).update(balance=initial_balance)
         return user
 

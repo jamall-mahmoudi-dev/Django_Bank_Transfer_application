@@ -1,13 +1,12 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib import messages
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.shortcuts import redirect, render
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST
-from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
-from django.contrib.auth.backends import ModelBackend
-from .forms import UserRegistrationForm, UserProfileForm
-from .models import User
+
+from .forms import UserProfileForm, UserRegistrationForm
 
 @csrf_protect
 def register(request):
@@ -31,10 +30,7 @@ def user_login(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f'خوش آمدید {user.username}!')
-            
-            # ========== مهم: اینجا همیشه به داشبورد برو ==========
             return redirect('dashboard:home')
-            # ==================================================
         else:
             messages.error(request, 'نام کاربری یا رمز عبور اشتباه است.')
     else:
@@ -46,8 +42,6 @@ def user_login(request):
 @login_required
 @require_POST
 def user_logout(request):
-    # خروج فقط با POST مجاز است (استاندارد جنگو ۴.۱+)، تا یک لینک/عکس
-    # مخرب خارجی نتونه صرفاً با GET کاربر رو لاگ‌اوت کنه
     logout(request)
     messages.success(request, 'با موفقیت خارج شدید.')
     return redirect('accounts:login')

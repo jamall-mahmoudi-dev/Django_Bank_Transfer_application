@@ -52,20 +52,29 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### ۴. اجرای مایگریشن‌ها
+### ۴. تنظیم فایل محیطی
+
+```bash
+cp .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+```
+
+مقدار تولیدشده را در `SECRET_KEY` داخل `.env` قرار دهید. در محیط production حتماً `DEBUG=False` و `ALLOWED_HOSTS` را تنظیم کنید.
+
+### ۵. اجرای مایگریشن‌ها
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-### ۵. ایجاد کاربر ادمین (سوپرکاربر)
+### ۶. ایجاد کاربر ادمین (سوپرکاربر)
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### ۶. ایجاد حساب‌های بانکی اولیه برای تست
+### ۷. ایجاد حساب‌های بانکی اولیه برای تست
 
 ```bash
 python manage.py shell
@@ -90,13 +99,13 @@ BankAccount.objects.create(
 exit()
 ```
 
-### ۷. اجرای سرور
+### ۸. اجرای سرور
 
 ```bash
 python manage.py runserver 8000
 ```
 
-### ۸. دسترسی به پروژه
+### ۹. دسترسی به پروژه
 
 -  وب‌سایت  `http://127.0.0.1:8000/`
 -  پنل ادمین  `http://127.0.0.1:8000/admin/`
@@ -142,9 +151,10 @@ bank_transfer_app/
 class User(AbstractUser):
     phone_number = models.CharField(max_length=15, unique=True, blank=True, null=True)
     national_code = models.CharField(max_length=10, unique=True, blank=True, null=True)
-    card_number = models.CharField(max_length=16, blank=True, null=True)
-    balance = models.DecimalField(max_digits=15, decimal_places=0, default=0)
+    card_number = models.CharField(max_length=16, unique=True, blank=True, null=True)
 ```
+
+موجودی واقعی کاربر در `BankAccount.balance` نگهداری می‌شود و با `user.bank_balance` خوانده می‌شود.
 
 ### تنظیمات لاگین
 
@@ -170,15 +180,18 @@ LOGIN_REDIRECT_URL = 'dashboard:home'
 
 | آدرس | متد | توضیح |
 |------|------|--------|
-| `/bank/api/create-account/` | POST | ایجاد حساب بانکی جدید |
-| `/bank/api/check-balance/` | POST | بررسی موجودی کارت |
-| `/bank/api/transfer/` | POST | انتقال وجه بین کارت‌ها |
+| `/bank/api/create-account/` | POST | ایجاد حساب بانکی جدید (فقط staff) |
+| `/bank/api/check-balance/` | POST | بررسی موجودی کارت کاربر لاگین‌شده |
+| `/bank/api/transfer/` | POST | انتقال وجه از کارت کاربر لاگین‌شده |
+
+هر سه اندپوینت نیازمند لاگین و توکن CSRF هستند.
 
 ### نمونه درخواست انتقال وجه
 
+کارت مبدأ همیشه از کاربر لاگین‌شده گرفته می‌شود و در بدنه درخواست قابل تعیین نیست:
+
 ```json
 {
-    "source_card": "6037991234567890",
     "destination_card": "6037991111111111",
     "amount": 100000
 }
