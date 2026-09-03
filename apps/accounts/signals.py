@@ -5,11 +5,7 @@ from django.db import IntegrityError, transaction
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-# مسیر import را متناسب با ساختار واقعی پروژه تنظیم کنید (طبق apps/bank/apps.py فعلی apps.bank است)
-try:
-    from apps.bank.models import BankAccount
-except ImportError:
-    from bank.models import BankAccount
+from apps.bank.models import BankAccount
 
 logger = logging.getLogger(__name__)
 

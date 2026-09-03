@@ -1,19 +1,30 @@
+import logging
 import random
 import uuid
 from decimal import Decimal, InvalidOperation
 
-from django.db import transaction
+from django.conf import settings
+from django.db import DatabaseError, transaction
 
 from .models import BankAccount, BankTransaction
+
+logger = logging.getLogger(__name__)
 
 
 class BankAPI:
     """API شبیه‌سازی شده بانک (برای تست/توسعه، نه اتصال به بانک واقعی)."""
 
-    def __init__(self):
-        self.FEE = Decimal(5000)
-        self.MIN_AMOUNT = Decimal(10000)
-        self.MAX_AMOUNT = Decimal(50000000)
+    @property
+    def FEE(self):
+        return settings.TRANSFER_FEE
+
+    @property
+    def MIN_AMOUNT(self):
+        return settings.TRANSFER_MIN_AMOUNT
+
+    @property
+    def MAX_AMOUNT(self):
+        return settings.TRANSFER_MAX_AMOUNT
 
     def check_balance(self, card_number):
         """بررسی موجودی کارت"""
@@ -94,6 +105,11 @@ class BankAPI:
                 dest_account.balance += amount
                 dest_account.save()
 
+                logger.info(
+                    'transfer ok tracking_code=%s source=%s destination=%s amount=%s fee=%s',
+                    tracking_code, source_card, destination_card, amount, self.FEE,
+                )
+
                 BankTransaction.objects.create(
                     tracking_code=tracking_code,
                     source_card=source_card,
@@ -114,10 +130,14 @@ class BankAPI:
                     'total_amount': total_amount,
                 }
 
-        except Exception as e:
+        except DatabaseError:
+            logger.exception(
+                'transfer failed source=%s destination=%s amount=%s',
+                source_card, destination_card, amount,
+            )
             return {
                 'success': False,
-                'error': f'خطا در انجام تراکنش: {str(e)}',
+                'error': 'خطا در انجام تراکنش. لطفاً دوباره تلاش کنید.',
             }
 
     def get_transaction(self, tracking_code):
@@ -157,19 +177,21 @@ class BankAPI:
                 is_active=True,
                 user=user,
             )
-            return {
-                'success': True,
-                'message': f'حساب با شماره {card_number} ایجاد شد',
-                'data': {
-                    'card_number': account.card_number,
-                    'balance': account.balance,
-                },
-            }
-        except Exception as e:
+        except DatabaseError:
+            logger.exception('create_account failed card_number=%s', card_number)
             return {
                 'success': False,
-                'error': f'خطا در ایجاد حساب: {str(e)}',
+                'error': 'خطا در ایجاد حساب. لطفاً دوباره تلاش کنید.',
             }
+
+        return {
+            'success': True,
+            'message': f'حساب با شماره {card_number} ایجاد شد',
+            'data': {
+                'card_number': account.card_number,
+                'balance': account.balance,
+            },
+        }
 
     def activate_account(self, card_number):
         """فعال/غیرفعال کردن حساب"""

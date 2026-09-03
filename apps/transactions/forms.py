@@ -1,5 +1,6 @@
 from django import forms
-from .models import Transaction
+from django.conf import settings
+
 
 class TransferForm(forms.Form):
     destination_card = forms.CharField(
@@ -15,8 +16,8 @@ class TransferForm(forms.Form):
     )
     
     amount = forms.IntegerField(
-        min_value=10000,
-        max_value=50000000,
+        min_value=settings.TRANSFER_MIN_AMOUNT,
+        max_value=settings.TRANSFER_MAX_AMOUNT,
         widget=forms.NumberInput(attrs={
             'class': 'w-full p-3 border rounded-lg',
             'placeholder': 'مبلغ به ریال'
